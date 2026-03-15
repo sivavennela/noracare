@@ -1,0 +1,22 @@
+<h2>Create Visit</h2>
+
+<p>Patient: {{ patient.first_name }} {{ patient.last_name }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Doctor</label>
+
+    <select name="doctor">
+        {% for doctor in doctors %}
+        <option value="{{ doctor.id }}">
+            {{ doctor.first_name }} {{ doctor.last_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Create Visit</button>
+
+</form>
